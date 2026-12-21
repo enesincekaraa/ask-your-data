@@ -1,3 +1,19 @@
 spring:
   application:
     name: ask-your-data
+
+  datasource:
+    url: jdbc:postgresql://localhost:15432/ask_your_data
+    username: ${POSTGRES_USER:ayd_admin}
+    password: ${POSTGRES_PASSWORD:147258}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+    locations:
+      - classpath:db/migration
+    validate-on-migrate: true
